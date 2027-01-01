@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Tapa na Foto — Cyber-Slap Arena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Header / HUD Principal -->
+    <header>
+      <div class="hud-top">
+        <div class="hud-stat coins">
+          🪙 <span id="stat-coins">50</span>
+        </div>
+        <div class="hud-stat level">
+          ⭐ Nível <span id="stat-level">1</span>
+        </div>
+        <div class="hud-stat damage">
+          🥊 Dano: <span id="stat-damage">1</span>
+        </div>
+      </div>
+
+      <!-- Barra de HP -->
+      <div class="hp-container">
+        <div class="hp-bar-fill" id="hp-fill"></div>
+        <div class="hp-text" id="hp-text">100 / 100</div>
+      </div>
+
+      <!-- Badge de Combo -->
+      <div style="display: flex; justify-content: center; height: 22px;">
+        <div id="combo-badge" class="combo-badge">COMBO x2</div>
+      </div>
+    </header>
+
+    <!-- Arena Principal -->
+    <main id="arena">
+      <div class="target-wrapper" id="target-wrapper">
+        <div id="target-photo-container" style="width: 100%; height: 100%; position: relative;">
+          <!-- Foto atual ou Fallback injetada via game.js -->
+        </div>
+      </div>
+      <p style="margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+        Toque na foto para dar tapas, zerar o HP e ganhar TapaCoins!
+      </p>
+    </main>
+
+    <!-- Barra de Ações / Navegação Inferior -->
+    <nav class="action-bar">
+      <button class="btn" id="btn-store">
+        🛒 Loja & Upgrades
+      </button>
+      <button class="btn btn-cyan" id="btn-photos">
+        🖼️ Gerenciar Fotos (X/5)
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal da Loja -->
+  <div class="modal" id="store-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Loja Cósmica & Inventário</h2>
+        <button class="close-btn" data-close="true">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Abas da Loja -->
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="weapons">Armas</button>
+          <button class="tab-btn" data-tab="stickers">Adesivos</button>
+          <button class="tab-btn" data-tab="sounds">Sons</button>
+        </div>
+
+        <!-- Painel Armas -->
+        <div class="tab-pane active" id="tab-weapons">
+          <div id="weapons-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- Painel Adesivos -->
+        <div class="tab-pane" id="tab-stickers">
+          <div id="stickers-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- Painel Sons -->
+        <div class="tab-pane" id="tab-sounds">
+          <div style="margin-bottom: 8px;">
+            <label class="btn btn-cyan" style="display: inline-block; cursor: pointer; text-align: center; width: 100%;">
+              📁 Carregar Meu Áudio Externo (MP3/WAV)
+              <input type="file" id="audio-upload-input" accept="audio/*" style="display: none;">
+            </label>
+          </div>
+          <div id="sounds-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Gerenciamento de Fotos -->
+  <div class="modal" id="photos-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Rotação de Fotos (<span id="photos-counter">3 / 5</span>)</h2>
+        <button class="close-btn" data-close="true">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="disclaimer-box">
+          ⚠️ Aviso: Use só fotos de quem topou a brincadeira. As fotos e áudios ficam armazenados apenas no seu navegador e nunca são enviados a servidores.
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <label class="btn btn-yellow" style="flex: 1; text-align: center; cursor: pointer;">
+            ➕ Adicionar (Até 5)
+            <input type="file" id="photo-upload-input" accept="image/*" multiple style="display: none;">
+          </label>
+          <button class="btn btn-cyan" id="btn-clear-and-add" style="flex: 1; justify-content: center;">
+            🗑️ Limpar e colocar
+          </button>
+        </div>
+
+        <div id="photos-rotation-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+          <!-- Lista de fotos gerada via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Clássicos na ordem correta (file:// safe) -->
+  <script src="js/config-padrao.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
